@@ -1,12 +1,12 @@
 ## How does Outset work?
 
-Outset is controlled by five [launchd plists](https://github.com/chilcote/outset/tree/master/pkgroot/Library):
+Outset is controlled by five [launchd plists](https://github.com/macadmins/outset/tree/main/Package/Library):
 
-    /Library/LaunchDaemons/com.github.outset.boot.plist
-    /Library/LaunchDaemons/com.github.outset.cleanup.plist
-    /Library/LaunchDaemons/com.github.outset.login-privileged.plist
-    /Library/LaunchAgents/com.github.outset.login.plist
-    /Library/LaunchAgents/com.github.outset.on-demand.plist
+    /Library/LaunchDaemons/io.macadmins.outset.boot.plist
+    /Library/LaunchDaemons/io.macadmins.outset.cleanup.plist
+    /Library/LaunchDaemons/io.macadmins.outset.login-privileged.plist
+    /Library/LaunchAgents/io.macadmins.outset.login.plist
+    /Library/LaunchAgents/io.macadmins.outset.on-demand.plist
 
 For each folder of items to process, if a file type is present, it always operates on: 
 
@@ -40,7 +40,7 @@ When the user logs in, launchd will run `/usr/local/outset/outset --login` which
 
 + If the user is not in the `ignored_users` array:
     + Processes everything in `/usr/local/outset/login-once/` in the user context.
-    + Logs the names of all login-once items to `~/Library/Preferences/com.github.outset.once.plist`
+    + Logs the names of all login-once items to `~/Library/Preferences/io.macadmins.outset.once.plist`
     + Processes everything in `/usr/local/outset/login-every/` in the user context.
 
 Outset completes the `login` run by checking if there are any packages or scripts in the the following directories:
@@ -52,7 +52,7 @@ If there are any files defined in these directories, Outset triggers an addition
 
 + If the user is not in the `ignored_users` array:
     + Processes everything in `/usr/local/outset/login-privileged-once/` in the root context.
-    + Logs the names of all login-privileged-once items to `/usr/local/outset/share/com.github.outset.once.$UID.plist` where $UID is the UID of the console user.
+    + Logs the names of all login-privileged-once items to `/usr/local/outset/share/io.macadmins.outset.once.$UID.plist` where $UID is the UID of the console user.
     + Processes everything in `/usr/local/outset/login-privileged-every/` in the root context.
 
 ## What order do jobs run in?
@@ -72,14 +72,14 @@ When on-demand is initiated, launchd will run `/usr/local/outset/outset --on-dem
 
 If you decide you don't want to use Outset any more, these commands should remove all traces of the tool:
 
-    sudo launchctl unload "/Library/LaunchDaemons/com.github.outset.boot.plist"
-    sudo rm -fv "/Library/LaunchDaemons/com.github.outset.boot.plist"
-    sudo launchctl unload "/Library/LaunchDaemons/com.github.outset.cleanup.plist"
-    sudo rm -fv "/Library/LaunchDaemons/com.github.outset.cleanup.plist"
-    sudo launchctl unload "/Library/LaunchAgents/com.github.outset.login.plist"
-    sudo rm -fv "/Library/LaunchAgents/com.github.outset.login.plist"
-    sudo launchctl unload "/Library/LaunchAgents/com.github.outset.on-demand.plist"
-    sudo rm -fv "/Library/LaunchAgents/com.github.outset.on-demand.plist"
+    sudo launchctl unload "/Library/LaunchDaemons/io.macadmins.boot.plist"
+    sudo rm -fv "/Library/LaunchDaemons/io.macadmins.outset.boot.plist"
+    sudo launchctl unload "/Library/LaunchDaemons/io.macadmins.outset.cleanup.plist"
+    sudo rm -fv "/Library/LaunchDaemons/io.macadmins.outset.cleanup.plist"
+    sudo launchctl unload "/Library/LaunchAgents/io.macadmins.outset.login.plist"
+    sudo rm -fv "/Library/LaunchAgents/io.macadmins.outset.login.plist"
+    sudo launchctl unload "/Library/LaunchAgents/io.macadmins.outset.on-demand.plist"
+    sudo rm -fv "/Library/LaunchAgents/io.macadmins.outset.on-demand.plist"
     sudo rm -rfv /usr/local/outset
-    sudo pkgutil --forget com.github.outset
+    sudo pkgutil --forget io.macadmins.Outset
 
