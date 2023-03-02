@@ -20,4 +20,4 @@ Available options can be seen by invoking the built in help:
 `login-privileged-once` and `login-once` items are added to preference files, depending on the user context in which the item is being processed (root or user). This ensures that scripts won't be run again on subsequent logins:
 
 	/usr/local/outset/share/com.github.outset.once.$UID.plist (where $UID is the UID of the console user)
-	~/Library/Preferences/com.github.outset.once.plist
+	~/Library/Preferences/io.macadmins.Outset.plist
