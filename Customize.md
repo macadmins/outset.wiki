@@ -1,16 +1,16 @@
 ## Adding Your Custom Items
 
-Copy your custom packages, profiles, and scripts to their respective working directories in the included `custom-outset` directory, and remove the example scripts.
+Copy your custom packages and scripts to their respective working directories in the included `custom-outset` directory, and remove the example scripts.
 
 Make sure any scripts you are adding have the executable bit. You may have to run `chmod +x ./path/to/script.sh` to set this. The following makefile package building process should ensure your scripts are owned by root (UID 0) when the payload installs them to the disk (specific group membership is not required/checked, but outset does confirm the writable bit is NOT set on your scripts).
 
-Note: The login context runs as the user, so you won't be able to install pkgs by putting them in `login-once` or `login-every`. If you cannot use the boot contexts for pkgs for any reason, add your packages, profiles, or scripts to the `login-privileged-once` or `login-privileged-every` directories, and they will be processed as root when the user logs in.
+Note: The login context runs as the user, so you won't be able to install pkgs by putting them in `login-once` or `login-every`. If you cannot use the boot contexts for pkgs for any reason, add your packages or scripts to the `login-privileged-once` or `login-privileged-every` directories, and they will be processed as root when the user logs in.
 
 ![](https://github.com/chilcote/outset/wiki/images/copy_custom_scripts.png)
 
 ## Package Your Scripts
 
-After you've added your custom packages, profiles, and scripts, and removed the example scripts, change directories to `custom-outset` and open the Makefile in a Text Editor.
+After you've added your custom packages and scripts, and removed the example scripts, change directories to `custom-outset` and open the Makefile in a Text Editor.
 
 Edit the top 4 lines to change them from..
 
