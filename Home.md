@@ -1,6 +1,6 @@
 ## Introduction to Outset
 
-Outset automatically processes packages, profiles, and scripts during the boot sequence, user logins, or on demand.
+Outset automatically processes packages and scripts during the boot sequence, user logins, or on demand.
 
 ### Requirements
 + macOS 10.15+
