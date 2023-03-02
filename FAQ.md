@@ -10,12 +10,11 @@ Outset is controlled by five [launchd plists](https://github.com/chilcote/outset
 
 For each folder of items to process, if a file type is present, it always operates on: 
 
-1. packages, 
-1. then configuration profiles,
-1. and finally scripts. 
+1. packages
+1. then scripts
 
 ## What happens during boot?
-The `boot` LaunchDaemon processes packages, profiles, and scripts during the boot sequence, and will either run once, or at every subsequent boot, depending on the directory in which the files are placed:
+The `boot` LaunchDaemon processes packages and scripts during the boot sequence, and will either run once, or at every subsequent boot, depending on the directory in which the files are placed:
 
     /usr/local/outset/boot-once/
     /usr/local/outset/boot-every/
@@ -32,7 +31,7 @@ When the Mac boots, launchd will run `/usr/local/outset/outset --boot` which doe
 + Creates the Outset preference in `/usr/local/outset/share/` if it does not exist.
 
 ## What happens during login?
-The `login` LaunchAgent runs any scripts or profiles during user login, and will run either once, or at every subsequent login, depending on the directory in which the files are placed:
+The `login` LaunchAgent runs any scripts during user login, and will run either once, or at every subsequent login, depending on the directory in which the files are placed:
 
     /usr/local/outset/login-once/
     /usr/local/outset/login-every/
@@ -44,7 +43,7 @@ When the user logs in, launchd will run `/usr/local/outset/outset --login` which
     + Logs the names of all login-once items to `~/Library/Preferences/com.github.outset.once.plist`
     + Processes everything in `/usr/local/outset/login-every/` in the user context.
 
-Outset completes the `login` run by checking if there are any packages, profiles, or scripts in the the following directories:
+Outset completes the `login` run by checking if there are any packages or scripts in the the following directories:
 
     /usr/local/outset/login-privileged-once/
     /usr/local/outset/login-privileged-every/
@@ -57,10 +56,10 @@ If there are any files defined in these directories, Outset triggers an addition
     + Processes everything in `/usr/local/outset/login-privileged-every/` in the root context.
 
 ## What order do jobs run in?
-When processing items Outset handles each type (all pkgs, then profiles, then scripts) alphanumerically, meaning a file starting with `000` will be evaluated before one that starts with `0a`, after which would be files like `AAA` that start with capitalized characters, then lowercase files `aaa`.
+When processing items Outset handles each type (all pkgs then scripts) alphanumerically, meaning a file starting with `000` will be evaluated before one that starts with `0a`, after which would be files like `AAA` that start with capitalized characters, then lowercase files `aaa`.
 
 ## What happens during on-demand jobs?
-The `on-demand` LaunchAgent and `cleanup` LaunchDaemon, respectively, process and remove scripts or profiles from the following directory immediately, in the user context, for any currently logged in user (for those using Fast User Switching, it will only run in the current GUI session, and will not run in any background sessions):
+The `on-demand` LaunchAgent and `cleanup` LaunchDaemon, respectively, process and remove scripts from the following directory immediately, in the user context, for any currently logged in user (for those using Fast User Switching, it will only run in the current GUI session, and will not run in any background sessions):
 
     /usr/local/outset/on-demand/
 
