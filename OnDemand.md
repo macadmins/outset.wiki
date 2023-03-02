@@ -1,12 +1,12 @@
 ## Running Scripts On Demand
 
-Copy your custom profiles and scripts to their respective working directories in the included `custom-ondemand` directory, and remove the example scripts.
+Copy your custom scripts to their respective working directories in the included `custom-ondemand` directory, and remove the example scripts.
 
 ![](https://github.com/chilcote/outset/wiki/images/copy_ondemand_scripts.png)
 
 ### Package Your Scripts
 
-After you've added your custom packages, profiles, and scripts, and removed the example scripts, change directories to `custom-ondemand` and use the included Makefile to package up your files:
+After you've added your custom packages and scripts, and removed the example scripts, change directories to `custom-ondemand` and use the included Makefile to package up your files:
 
     $ cd ./custom-ondemand
     $ make pkg
@@ -25,7 +25,7 @@ When you install your scripts with this method, a [postinstall script](https://g
 
 ### Usage
 
-Your `on-demand` profile(s) and script(s) will only run in the current user console (GUI) session. If you are using Fast User Switching, `on-demand` scripts will not run in any background user sessions.
+Your `on-demand` script(s) will only run in the current user console (GUI) session. If you are using Fast User Switching, `on-demand` scripts will not run in any background user sessions.
 
 `on-demand` scripts will not run if the Mac is at the login window.
 
