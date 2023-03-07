@@ -1,6 +1,6 @@
 ## How does Outset work?
 
-Outset is controlled by five [launchd plists](https://github.com/macadmins/outset/tree/main/Package/Library):
+Outset is controlled by six [launchd plists](https://github.com/macadmins/outset/tree/main/Package/Library):
 
     /Library/LaunchDaemons/io.macadmins.outset.boot.plist
     /Library/LaunchDaemons/io.macadmins.outset.cleanup.plist
