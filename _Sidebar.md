@@ -1,6 +1,8 @@
 ### Using Outset
 * [Introduction](Home)
 * [How Outset Works](FAQ)
+* [Preferences](Preferences)
+* [Security](Security)
 * [Deploying Outset](Deployment)
 * [Adding Your Custom Items](Customize)
 * [Running On Demand Scripts](OnDemand)
