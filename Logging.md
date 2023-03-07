@@ -8,4 +8,7 @@ To view the system log use the Console app or run the following command in termi
 
     log stream --predicate 'subsystem == "io.macadmins.Outset"' --info --debug
 
-_When using Console.app, don't forget to turn on "Include Info Messages" and "Include Debug Messages" from the Action menu_
+ > _When using Console.app, don't forget to turn on "Include Info Messages" and "Include Debug Messages" from the Action menu_
+
+ In addition, logs are writted to `/usr/local/outset/logs/outset.log` if using a flat log file is preferred.
+
