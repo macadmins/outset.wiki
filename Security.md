@@ -1,4 +1,4 @@
-Outset runs scripts unser both user and system contexts. As such it's important to ensure that this capability is not misused. Files managed by outset have some requirements that must be met before they will be processed.
+Outset runs scripts under both user and system contexts. As such it's important to ensure that this capability is not misused. Files managed by outset have some requirements that must be met before they will be processed.
 
 ## Permissions and Ownership
 
