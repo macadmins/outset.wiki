@@ -2,7 +2,7 @@ The preferences system in Outset 4+ operates differently to previous versions.
 
 ## UserDefaults and Preferences Location
 
-Outset 4+ users macOS `UserDefaults` for storing and retreiving information required in the course of processing. This can result in preferences being across a number of files depending on context.
+Outset 4+ uses macOS `UserDefaults` for storing and retreiving information required in the course of processing. This can result in preferences being across a number of files depending on context.
 
 ### Domain `io.macadmins.Outset`
 
