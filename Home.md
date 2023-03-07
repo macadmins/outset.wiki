@@ -16,8 +16,10 @@ Available options can be seen by invoking the built in help:
 	/usr/local/outset/outset --help
 
 
-#### Login-Once
-`login-privileged-once` and `login-once` items are added to preference files, depending on the user context in which the item is being processed (root or user). This ensures that scripts won't be run again on subsequent logins:
+#### Why
 
-	/usr/local/outset/share/com.github.outset.once.$UID.plist (where $UID is the UID of the console user)
-	~/Library/Preferences/io.macadmins.Outset.plist
+From macOS 13 onwards, launchd items appear in System Settings as "Login Items" and users have the opportunity to enable or disable unless they are configured as managed by an MDM.
+
+Managing multiple login items individually can be tedious and can appear messy and confusing to the user. 
+
+Outset is designed to make the life of a system administrator easier by providing a way to securely run login scripts, managed under a single login item.  
