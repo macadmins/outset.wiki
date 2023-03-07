@@ -6,12 +6,15 @@ Outset is controlled by five [launchd plists](https://github.com/macadmins/outse
     /Library/LaunchDaemons/io.macadmins.outset.cleanup.plist
     /Library/LaunchDaemons/io.macadmins.outset.login-privileged.plist
     /Library/LaunchAgents/io.macadmins.outset.login.plist
+    /Library/LaunchAgents/io.macadmins.outset.login-window.plist
     /Library/LaunchAgents/io.macadmins.outset.on-demand.plist
 
 For each folder of items to process, if a file type is present, it always operates on: 
 
 1. packages
 1. then scripts
+
+If multiple items of a file type are present in a directory, processing will take place with alphabetical priority.
 
 ## What happens during boot?
 The `boot` LaunchDaemon processes packages and scripts during the boot sequence, and will either run once, or at every subsequent boot, depending on the directory in which the files are placed:
@@ -29,6 +32,22 @@ When the Mac boots, launchd will run `/usr/local/outset/outset --boot` which doe
 + Loads the loginwindow.
 + Processes everything in `/usr/local/outset/boot-every/`
 + Creates the Outset preference in `/usr/local/outset/share/` if it does not exist.
+
+## What happens at the login window?
+The login window runs user scripts located in the following directory:
+
+    /usr/local/outset/login-window/
+
+Login window script run as an agent, not as a daemon so root level permissions are not available. Also as there are no user sessions so user level activities are undefined. Therefore use of this ferature requires careful consideration.
+
+When the system is at the login window either after boot or if the user logs out, launchd will run `/usr/local/outset/outset --login-window`
+
+> **NOTE**
+>
+> _Scripts in this location are always run. For limiting if/when login window scripts are run you will need to provide checks within your scripts to prevent undesired results, e.g. if you wish to run a task on user logout only, not before login._
+
+When the login windows appers after boot, scripts here will run at the same time as `boot-every` or `boot-once` scripts however order is not guaranteed so the boot scripts may run first or the login-window script may run first. Therefore priority cannot be assumed.
+
 
 ## What happens during login?
 The `login` LaunchAgent runs any scripts during user login, and will run either once, or at every subsequent login, depending on the directory in which the files are placed:
@@ -52,7 +71,7 @@ If there are any files defined in these directories, Outset triggers an addition
 
 + If the user is not in the `ignored_users` array:
     + Processes everything in `/usr/local/outset/login-privileged-once/` in the root context.
-    + Logs the names of all login-privileged-once items to `/usr/local/outset/share/io.macadmins.outset.once.$UID.plist` where $UID is the UID of the console user.
+    + Logs the names of all login-privileged-once items to `/var/root/Library/Preferences/io.macadmins.Outset.plist` in a `run_once-<username>` array where `<username>` is the user name of the console user.
     + Processes everything in `/usr/local/outset/login-privileged-every/` in the root context.
 
 ## What order do jobs run in?
@@ -72,14 +91,14 @@ When on-demand is initiated, launchd will run `/usr/local/outset/outset --on-dem
 
 If you decide you don't want to use Outset any more, these commands should remove all traces of the tool:
 
-    sudo launchctl unload "/Library/LaunchDaemons/io.macadmins.boot.plist"
-    sudo rm -fv "/Library/LaunchDaemons/io.macadmins.outset.boot.plist"
-    sudo launchctl unload "/Library/LaunchDaemons/io.macadmins.outset.cleanup.plist"
-    sudo rm -fv "/Library/LaunchDaemons/io.macadmins.outset.cleanup.plist"
-    sudo launchctl unload "/Library/LaunchAgents/io.macadmins.outset.login.plist"
-    sudo rm -fv "/Library/LaunchAgents/io.macadmins.outset.login.plist"
-    sudo launchctl unload "/Library/LaunchAgents/io.macadmins.outset.on-demand.plist"
-    sudo rm -fv "/Library/LaunchAgents/io.macadmins.outset.on-demand.plist"
+    sudo launchctl bootout system /Library/LaunchDaemons/io.macadmins.*
+    sudo rm -fv "/Library/LaunchDaemons/io.macadmins.outset.*"
+    
+    userID=$(id -u $(whoami))
+    launchctl bootout gui/$userID /Library/LaunchAgents/io.macadmins.outset.login.plist
+    launchctl bootout gui/$userID /Library/LaunchAgents/io.macadmins.outset.on-demand.plist
+    sudo rm -fv /Library/LaunchAgents/io.macadmins.outset.*
+    
     sudo rm -rfv /usr/local/outset
     sudo pkgutil --forget io.macadmins.Outset
 

@@ -1,5 +1,7 @@
 ## Adding Your Custom Items
 
+**## Not supported in outset 4.0+ ##**
+
 Copy your custom packages and scripts to their respective working directories in the included `custom-outset` directory, and remove the example scripts.
 
 Make sure any scripts you are adding have the executable bit. You may have to run `chmod +x ./path/to/script.sh` to set this. The following makefile package building process should ensure your scripts are owned by root (UID 0) when the payload installs them to the disk (specific group membership is not required/checked, but outset does confirm the writable bit is NOT set on your scripts).
