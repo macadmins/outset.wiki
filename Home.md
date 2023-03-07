@@ -16,10 +16,12 @@ Available options can be seen by invoking the built in help:
 	/usr/local/outset/outset --help
 
 
-#### Why
+## Why
 
 From macOS 13 onwards, launchd items appear in System Settings as "Login Items" and users have the opportunity to enable or disable unless they are configured as managed by an MDM.
 
 Managing multiple login items individually can be tedious and can appear messy and confusing to the user. 
 
 Outset is designed to make the life of a system administrator easier by providing a way to securely run login scripts, managed under a single login item.  
+
+<img width="471" alt="image" src="https://user-images.githubusercontent.com/3598965/223289991-113bf3dd-320f-4508-8b3e-1ba9f14be2cd.png">
