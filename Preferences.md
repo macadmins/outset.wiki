@@ -6,7 +6,9 @@ Outset 4+ uses macOS `UserDefaults` for storing and retreiving information requi
 
 ### Domain `io.macadmins.Outset`
 
-The preference domain for Outset is `io.macadmins.Outset`. When run in a user context this places a `io.macadmins.Outset.plist` in the users `~/Library/Preferences/` directory. The system will use `/var/root/Library/Preferences/`
+The preference domain for Outset is `io.macadmins.Outset`.
+ - Run in a user context this places a `io.macadmins.Outset.plist` in the users `~/Library/Preferences/` directory.
+ - In a root context, `/var/root/Library/Preferences/` is used.
 
 The command `defaults read io.macadmins.Outset` will return just the settings for that context. When Outset reads in the preference domain it will collate preferences from the various locations on the system and present them as a whole.  
 
