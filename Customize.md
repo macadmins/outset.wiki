@@ -1,6 +1,98 @@
-## Adding Your Custom Items
+# Adding Your Custom Items
 
-**## Not supported in outset 4.0+ ##**
+## Outset 4
+
+Outset 4 (from [v4.0.21867](https://github.com/macadmins/outset/releases/tag/v4.0.21867)) comes with a small utility script to help package your outset workflow items into a deployable package. 
+
+This is intended as a starting point to packaging items for outset and does not replace any existing packaging workflows you may already be using.
+
+`/usr/local/outset/Outset.app/Contents/Resources/outset-pkg`
+
+_Check the `--help` for available arguments and options if they differ from what is presented here_
+
+#### How to use:
+
+```
+OVERVIEW: outset-pkg is a utility that packages files for use in outset workflows.
+
+USAGE: outset-pkg --all [<options>] | --file <filename> [<options>]
+
+OPTIONS:
+    -a, --all                 Package all scripts into one package
+    -f, --file <filename>     Package the selected file
+    -t, --target <directory>  File target directory (default 'login-once')
+    -v, --version, <number>   Set package version to the selected number (default is '1.0')
+    -p, --build-path, <path>  Path to use as the build location (default /var/tmp/outset)
+    -h, --help                 Print this message
+```
+
+### Build Source Arguments:
+
+Requires one of `--file <path> [--target <directory>]` **OR** `--all`
+
+#### `-f, --file`
+
+To package an individual script you need at minimum a `--file` to package. 
+
+`./outset-pkg --file /path/to/some/script.sh`
+
+This will create `/var/tmp/outset/outset-login-once-script.sh_v1.0.pkg` which install the `script.sh` file to `/usr/local/outset/login-once/`
+
+#### `-t, --target`
+
+For use with the `--file` option. 
+
+Builds the package with the specified deployment target directory. Valid arguments are:
+ - boot-every
+ - boot-once
+ - login-every
+ - login-once
+ - login-privileged-every
+ - login-privileged-once
+ - login-window
+ - on-demand
+
+`./outset-pkg --file /path/to/some/script.sh --target login-privileged-every`
+
+#### `-a, --all`
+
+Instead of building the package from a single specified file, this will build a package using all of the processing directories and their contents in `/usr/local/outset/`.
+
+Use this option if you want to deploy your entire outset workflow in one package (the main outset binary package should be deployed seperatly)
+
+```
+./outset-pkg -a                                                    
+pkgbuild: Inferring bundle components from contents of /var/tmp/outset/PGKROOT
+pkgbuild: Wrote package to /var/tmp/outset/outset-custom-content_v1.0.component.pkg
+productbuild: Wrote product to /var/tmp/outset/outset-custom-content_v1.0.pkg
+Package has been created at /var/tmp/outset/outset-custom-content_v1.0.pkg
+```
+
+### Optional Arguments:
+
+Use with either `--file` or `-a`
+
+#### `-p, --build-path`
+
+Will build the resulting package in the specified path.
+
+`./outset-pkg --file /path/to/some/script.sh --build-path ~/Documents`
+
+Will save the built package to your Documents folder.
+
+#### `-v, --version`
+
+Specify the version of the package, e.g. `1.1`, `1.2.3.4`. 
+
+Non numerical version numbers like `1.0a` are not supported and will result in an error.
+
+`./outset-pkg --file /path/to/some/script.sh --version 0.1`
+
+#### `-h, --help`
+
+Prints usage text
+
+## Legacy Outset (3.0.3 or earlier)
 
 Copy your custom packages and scripts to their respective working directories in the included `custom-outset` directory, and remove the example scripts.
 
@@ -10,7 +102,7 @@ Note: The login context runs as the user, so you won't be able to install pkgs b
 
 ![](https://github.com/chilcote/outset/wiki/images/copy_custom_scripts.png)
 
-## Package Your Scripts
+### Package Your Scripts
 
 After you've added your custom packages and scripts, and removed the example scripts, change directories to `custom-outset` and open the Makefile in a Text Editor.
 
