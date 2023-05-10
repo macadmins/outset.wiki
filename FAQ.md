@@ -1,6 +1,6 @@
 ## How does Outset work?
 
-Outset is controlled by six [launchd plists](https://github.com/macadmins/outset/tree/main/Package/Library):
+On macos 10.15 -> 12 Outset is controlled by six [launchd plists](https://github.com/macadmins/outset/tree/main/Package/Library):
 
     /Library/LaunchDaemons/io.macadmins.outset.boot.plist
     /Library/LaunchDaemons/io.macadmins.outset.cleanup.plist
@@ -9,6 +9,18 @@ Outset is controlled by six [launchd plists](https://github.com/macadmins/outset
     /Library/LaunchAgents/io.macadmins.outset.login-window.plist
     /Library/LaunchAgents/io.macadmins.outset.on-demand.plist
 
+On macOS 13+ all except `login-window` is managed using the SMAppService framework and the plists are located and loaded from within the app bundle.
+
+### Service Management (macOS 13+)
+
+Under **macOS 13**, the following commands are used to interact with Outset's agents:
+
+ - `--enable-services`: will check for and load services. If no config profile to manage login items for `io.macadmins.Outset` is present this will cause a user notification of a new background process to be approved
+ - `--disable services`: unloads the services. This does not remove the entry from login items which is by design according to Apple
+ - `--service-status`: shows the current service status (`Enabled`, `Not Registered`, `Requires Approval` or `Not Found`)
+
+## Process
+
 For each folder of items to process, if a file type is present, it always operates on: 
 
 1. packages
@@ -16,7 +28,7 @@ For each folder of items to process, if a file type is present, it always operat
 
 If multiple items of a file type are present in a directory, processing will take place with alphabetical priority.
 
-## What happens during boot?
+### What happens during boot?
 The `boot` LaunchDaemon processes packages and scripts during the boot sequence, and will either run once, or at every subsequent boot, depending on the directory in which the files are placed:
 
     /usr/local/outset/boot-once/
@@ -33,7 +45,7 @@ When the Mac boots, launchd will run `/usr/local/outset/outset --boot` which doe
 + Processes everything in `/usr/local/outset/boot-every/`
 + Creates the Outset preference in `/usr/local/outset/share/` if it does not exist.
 
-## What happens at the login window?
+### What happens at the login window?
 The login window runs user scripts located in the following directory:
 
     /usr/local/outset/login-window/
@@ -49,7 +61,7 @@ When the system is at the login window either after boot or if the user logs out
 When the login windows appers after boot, scripts here will run at the same time as `boot-every` or `boot-once` scripts however order is not guaranteed so the boot scripts may run first or the login-window script may run first. Therefore priority cannot be assumed.
 
 
-## What happens during login?
+### What happens during login?
 The `login` LaunchAgent runs any scripts during user login, and will run either once, or at every subsequent login, depending on the directory in which the files are placed:
 
     /usr/local/outset/login-once/
@@ -74,10 +86,10 @@ If there are any files defined in these directories, Outset triggers an addition
     + Logs the names of all login-privileged-once items to `/var/root/Library/Preferences/io.macadmins.Outset.plist` in a `run_once-<username>` array where `<username>` is the user name of the console user.
     + Processes everything in `/usr/local/outset/login-privileged-every/` in the root context.
 
-## What order do jobs run in?
+### What order do jobs run in?
 When processing items Outset handles each type (all pkgs then scripts) alphanumerically, meaning a file starting with `000` will be evaluated before one that starts with `0a`, after which would be files like `AAA` that start with capitalized characters, then lowercase files `aaa`.
 
-## What happens during on-demand jobs?
+### What happens during on-demand jobs?
 The `on-demand` LaunchAgent and `cleanup` LaunchDaemon, respectively, process and remove scripts from the following directory immediately, in the user context, for any currently logged in user (for those using Fast User Switching, it will only run in the current GUI session, and will not run in any background sessions):
 
     /usr/local/outset/on-demand/
@@ -87,7 +99,7 @@ When on-demand is initiated, launchd will run `/usr/local/outset/outset --on-dem
 + Processes everything in `/usr/local/outset/on-demand/`
 + Deletes everything in `/usr/local/outset/on-demand/`
 
-## How can I remove Outset?
+## Removing Outset
 
 If you decide you don't want to use Outset any more, these commands should remove all traces of the tool:
 
