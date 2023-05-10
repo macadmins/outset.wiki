@@ -16,7 +16,7 @@ Available options can be seen by invoking the built in help:
 	/usr/local/outset/outset --help
 
 
-## Why
+## macOS 13+
 
 From macOS 13 onwards, launchd items appear in System Settings as "Login Items" and users have the opportunity to enable or disable unless they are configured as managed by an MDM.
 
