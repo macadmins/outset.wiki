@@ -22,6 +22,7 @@ Or, you can add them individually:
 
 This will add a key to the preference file that will look similar to this:
 
+```xml
     <key>override_login_once</key>
     <dict>
         <key>/usr/local/outset/login-once/bar.mobileconfig</key>
@@ -31,6 +32,7 @@ This will add a key to the preference file that will look similar to this:
         <key>/usr/local/outset/login-privileged-once/baz.pkg</key>
         <date>2016-12-30T22:14:31Z</date>
     </dict>
+```
 
 When Outset is invoked at subsequent logins, it will look in the run once plist relative to the context in which it is being run:
 
