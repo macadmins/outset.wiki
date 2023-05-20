@@ -10,4 +10,4 @@ This workflow has the advantage that the "logout" script will run whether the us
 
 ### Other options
 
-@aysiu has created a fork of Outset called [Offset](https://github.com/aysiu/offset) which will handle scripts at logout.
+@aysiu has created a fork of Outset 3 called [Offset](https://github.com/aysiu/offset) which will handle scripts at logout.
