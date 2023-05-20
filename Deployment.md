@@ -36,10 +36,12 @@ Deploy a [Managed Login Items MDM payload](https://support.apple.com/en-au/guide
 
  - When Outset is installed, the launchd jobs are **automatically invoked**. Any existing scripts already installed into their respective working directories will be run in the expected context. Be sure to test your setup thoroughly before deploying Outset to live systems.
 
- - If deploying via MDM pre-stage (enrolment), the launch agents may not appear in System Settings -> General -> Login items correctly as a single entry or with the outset icon
+ - on macOS 13+ If deploying via MDM pre-stage (enrolment), the launch agents may not appear in System Settings -> General -> Login items correctly as a single entry or with the outset icon
 
    ![Image 4-4-23 at 9 17 AM](https://github.com/macadmins/outset/assets/3598965/176f2559-4975-4e7e-9dad-56f5375964ab)
 
    This should not affect Outset's behaviour. Once enrolment is complete, re-installing Outset should resolve the issue.
+
+   _The outset 4.0.1 install PKG mitigates against this behaviour by installing launchd plists instead of using SMAppService_ 
 
 
