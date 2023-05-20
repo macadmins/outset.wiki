@@ -31,18 +31,20 @@ If you want to decrease this value to 20 seconds, use:
 
 This will result in a preference file that will look similar to this:
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
-    <dict>
-        <key>ignored_users</key>
-        <array/>
-        <key>network_timeout</key>
-        <integer>20</integer>
-        <key>wait_for_network</key>
-        <true/>
-    </dict>
-    </plist>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>ignored_users</key>
+    <array/>
+    <key>network_timeout</key>
+    <integer>20</integer>
+    <key>wait_for_network</key>
+    <true/>
+  </dict>
+</plist>
+```
 
 ### Removing the Network Timeout Requirement
 
@@ -52,15 +54,17 @@ If you don't want Outset to wait for a valid network connection at all (and you 
 
 This will result in a preference file that will look similar to this:
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
-    <dict>
-        <key>ignored_users</key>
-        <array/>
-        <key>network_timeout</key>
-        <integer>180</integer>
-        <key>wait_for_network</key>
-        <false/>
-    </dict>
-    </plist>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>ignored_users</key>
+    <array/>
+    <key>network_timeout</key>
+    <integer>180</integer>
+    <key>wait_for_network</key>
+    <false/>
+  </dict>
+</plist>
+```
