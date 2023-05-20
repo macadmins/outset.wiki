@@ -1,12 +1,30 @@
 # Adding Your Custom Items
 
-## Outset 4
+As detailed in ["How it works"](https://github.com/macadmins/outset/wiki/FAQ#process) Outset runs script and packages from a set of defined processing folders located at `/usr/local/outset/`. There are a number of options for getting your content into these folders
 
-Outset 4 (from [v4.0.21867](https://github.com/macadmins/outset/releases/tag/v4.0.21867)) comes with a small utility script to help package your outset workflow items into a deployable package. 
+## PKG tools and information
 
-This is intended as a starting point to packaging items for outset and does not replace any existing packaging workflows you may already be using.
+[Whitebox Packages](http://s.sudre.free.fr/Software/Packages/about.html)
+
+[The Luggage](https://github.com/unixorn/luggage)
+
+[AutoPKG](https://github.com/autopkg/autopkg)
+
+[Introduction to Packaging](https://www.youtube.com/watch?v=oKxjxi9Eny8)
+
+If you're new to packaging and you want to learn all the nitty gritty you can buy this ebook: https://scriptingosx.com/packaging-for-apple-administrators/
+
+There is also the `#packaging` channel on the [MacAdmins Slack](https://www.macadmins.org) for discussion and asking questions around packaging.
+
+## Outset 4 - `outset-pkg`
+
+Outset 4 comes with a small utility script to help package your outset workflow items into a deployable package. 
+
+This is intended as a starting point to creating packages _**specifically for outset**_ and does not replace any existing packaging workflows you may already be using.
 
 `/usr/local/outset/Outset.app/Contents/Resources/outset-pkg`
+
+`outset-pkg` does not perform and signing or notarization tasks so you will need to take this into account if that is required. Most MDM's can deploy and install unsigned packages but check with your vendor.
 
 _Check the `--help` for available arguments and options if they differ from what is presented here_
 
@@ -56,7 +74,7 @@ Builds the package with the specified deployment target directory. Valid argumen
 
 #### `-a, --all`
 
-Instead of building the package from a single specified file, this will build a package using all of the processing directories and their contents in `/usr/local/outset/`.
+Instead of building packages one by one for each single specified file, `--all` will build a single package using all of the processing directories and their contents in a local copy of `/usr/local/outset/`. Simply copy all your content to these folders locally.
 
 Use this option if you want to deploy your entire outset workflow in one package (the main outset binary package should be deployed seperatly)
 
