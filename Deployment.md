@@ -6,10 +6,10 @@ Download the [latest release](https://github.com/macadmins/outset/releases), whi
 
 A typical deployment would look like this:
 
-+ install the outset release pkg first, then,
-+ install any custom pkg(s) containing your scripts or packages.
++ install the [outset release pkg](https://github.com/macadmins/outset/releases)
++ install any [custom pkg(s) containing your scripts](https://github.com/macadmins/outset/wiki/Customize) or packages to the [outset processing folders](https://github.com/macadmins/outset/wiki/FAQ#process).
 
- When someone next boots or logs in to the Mac, Outset will process the custom files.
+ When the Mac next boots or a user logs in, Outset will process the custom files from the appropriate processing folder.
 
 ## Outset 4.0+
 
