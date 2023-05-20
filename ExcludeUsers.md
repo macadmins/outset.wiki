@@ -4,7 +4,7 @@ If you want to exclude certain users from scripts that run in the login context 
 
 The format is an array of usernames in the `ignored_users` dict:
 
-```json
+```plist
 {
     "ignored_users" = (
         Bob,
