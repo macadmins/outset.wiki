@@ -8,7 +8,7 @@ As detailed in ["How it works"](https://github.com/macadmins/outset/wiki/FAQ#pro
 
 [The Luggage](https://github.com/unixorn/luggage)
 
-[AutoPKG](https://github.com/autopkg/autopkg)
+[AutoPKG](https://github.com/autopkg/autopkg) -> [OutsetPayloadPkgReqd](https://github.com/autopkg/jazzace-recipes/blob/master/JazzAce/OutsetPayloadPkgReqd.pkg.recipe)
 
 [Introduction to Packaging](https://www.youtube.com/watch?v=oKxjxi9Eny8)
 
