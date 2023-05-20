@@ -1,6 +1,6 @@
 ## How does Outset work?
 
-On macos 10.15 -> 12 Outset is controlled by six [launchd plists](https://github.com/macadmins/outset/tree/main/Package/Library):
+Outset is controlled by six [launchd plists](https://github.com/macadmins/outset/tree/main/Package/Library):
 
     /Library/LaunchDaemons/io.macadmins.outset.boot.plist
     /Library/LaunchDaemons/io.macadmins.outset.cleanup.plist
@@ -9,9 +9,9 @@ On macos 10.15 -> 12 Outset is controlled by six [launchd plists](https://github
     /Library/LaunchAgents/io.macadmins.outset.login-window.plist
     /Library/LaunchAgents/io.macadmins.outset.on-demand.plist
 
-On macOS 13+ all except `login-window` is managed using the SMAppService framework and the plists are located and loaded from within the app bundle.
-
 ### Service Management (macOS 13+)
+
+Optionally on macOS 13+ all except `login-window` can be managed using the SMAppService framework and the plists are located and loaded from within the app bundle.
 
 Under **macOS 13**, the following commands are used to interact with Outset's agents:
 
