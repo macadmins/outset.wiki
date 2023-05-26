@@ -28,6 +28,10 @@ For each folder of items to process, if a file type is present, it always operat
 
 If multiple items of a file type are present in a directory, processing will take place with alphabetical priority.
 
+### Script processing
+
+For all script processing, the current console user (if present) is passed in as the first argument.
+
 ### What happens during boot?
 The `boot` LaunchDaemon processes packages and scripts during the boot sequence, and will either run once, or at every subsequent boot, depending on the directory in which the files are placed:
 
