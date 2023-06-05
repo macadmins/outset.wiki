@@ -12,3 +12,6 @@ To view the system log use the Console app or run the following command in termi
 
  In addition, logs are writted to `/usr/local/outset/logs/outset.log` if using a flat log file is preferred.
 
+To enable debug logging to be recorded in the log file run the following:
+
+`sudo defaults write /Library/Preferences/io.macadmins.Outset.plist verbose_logging -bool true`
