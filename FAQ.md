@@ -54,7 +54,7 @@ The login window runs user scripts located in the following directory:
 
     /usr/local/outset/login-window/
 
-Login window script run as an agent, not as a daemon so root level permissions are not available. Also as there are no user sessions so user level activities are undefined. Therefore use of this ferature requires careful consideration.
+Login window scripts are run as root.
 
 When the system is at the login window either after boot or if the user logs out, launchd will run `/usr/local/outset/outset --login-window`
 
