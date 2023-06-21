@@ -32,6 +32,17 @@ If multiple items of a file type are present in a directory, processing will tak
 
 For all script processing, the current console user (if present) is passed in as the first argument.
 
+This can cause some previously working scripts to hiccup when migrating from Outset 3. An example below covers Python's `argparse` library:
+```python
+import argparse
+parser = argparse.ArgumentParser()
+parser.add_argument("user", metavar="user", nargs=1, help="User to run against, used by outset")
+args = parser.parse_args()
+print(args)
+
+> Namespace(user=['alice'])
+```
+
 ### What happens during boot?
 The `boot` LaunchDaemon processes packages and scripts during the boot sequence, and will either run once, or at every subsequent boot, depending on the directory in which the files are placed:
 
