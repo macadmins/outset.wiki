@@ -24,9 +24,11 @@ Deploy a [Managed Login Items MDM payload](https://support.apple.com/en-au/guide
 <array>
     <dict>
         <key>RuleType</key>
-        <string>BundleIdentifier</string>
+        <string>LabelPrefix</string>
         <key>RuleValue</key>
         <string>io.macadmins.Outset</string>
+        <key>TeamIdentifier</key>
+        <string>T4SK8ZXCXG</string>
     </dict>
 </array>
 ```
