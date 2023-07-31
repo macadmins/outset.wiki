@@ -14,7 +14,7 @@ Packages **must** be owned by `root` and have permissions `644` (-rw-r--r--).
 
 ## File Verification (optional)
 
-In addition to on-device checking of permissions, Outset has a preference key that records the script path and SHA256 hash value.
+In addition to on-device checking of permissions, Outset has a preference key that records the script path and checksum (SHA256).
 
 The intention is a configuration profile deployed via MDM would be used to enforce script integrity and ensure that only script that you want to run gets run.
 
@@ -22,7 +22,7 @@ When used, _every_ file to be processed must have a matching hash value. Absence
 
 Individual hash values can be generated with the folowing command:
 
-    % /usr/local/outset/outset --compute-sha /usr/local/outset/login-every/test.sh 
+    % /usr/local/outset/outset --checksum /usr/local/outset/login-every/test.sh 
 
 Which will result in the following output 
     
@@ -30,7 +30,7 @@ Which will result in the following output
 
 Alternatly you can compute _all_ hash values with the command
 
-    % /usr/local/outset/outset --compute-sha all
+    % /usr/local/outset/outset --checksum all
 
 Which will compute hash values for all files as well as print a plist to stdout 
 
