@@ -57,6 +57,17 @@ Preferencee keys you might want to manage either locally or MDM:
 <true/>
 ```
 
+[`sha256sum`](https://github.com/macadmins/outset/wiki/Security#file-verification-optional) - Manage file verification checksums
+
+```xml
+<key>sha256sum</key>
+<dict>
+	<key>/usr/local/outset/login-every/example.sh</key>
+	<string>6591abcec4e0bdcc75c9509cee7f6ddae0313fef00da9d19586431b88eada436</string>
+       ...
+</dict>
+```
+
 `verbose_logging` - Enable verbose logging
 
 ```xml
