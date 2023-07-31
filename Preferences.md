@@ -28,3 +28,38 @@ When a preference key such as `sha256sum` is present in multiple preference doma
 
         /Library/Preferences/io.macadmins.Outset.plist
 
+## Managing Preferences
+
+Preferencee keys you might want to manage either locally or MDM:
+
+[`ignored_users`](https://github.com/macadmins/outset/wiki/ExcludeUsers) - An array if usernames to add to the ignored users list
+
+```xml
+<key>ignored_users</key>
+<array>
+	<string>bob</string>
+	<string>jane</string>
+	<string>jill</string>
+</array>
+```
+
+[`network_timeout`](https://github.com/macadmins/outset/wiki/NetworkTimeout) - specify how long Outset waits for network activity
+
+```xml
+<key>network_timeout</key>
+<integer>180</integer>
+```
+
+[`wait_for_network`](https://github.com/macadmins/outset/wiki/NetworkTimeout#removing-the-network-timeout-requirement) - Enable or disable wait for network
+
+```xml
+<key>wait_for_network</key>
+<true/>
+```
+
+`verbose_logging` - Enable verbose logging
+
+```xml
+<key>verbose_logging</key>
+<true/>
+```
