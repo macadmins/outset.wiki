@@ -9,6 +9,7 @@
 * [Excluding Users](ExcludeUsers)
 * [Login-Once Overrides](ScriptOverrides)
 * [Changing the Network Timeout](NetworkTimeout)
+* [Removing Outset](FAQ#removing-outset)
 
 ### Community Provided Workflows
 * [Dockutil Login Scripts](Dockutil)
