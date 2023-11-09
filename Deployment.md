@@ -17,7 +17,7 @@ A typical deployment would look like this:
 
 It's recommended that Outset be deployed with an associated configuration profile to enforce outset and inform the user that this service is managed by your organisation.
 
-Deploy a [Managed Login Items MDM payload](https://support.apple.com/en-au/guide/deployment/dep07b92494/web) with the followin rule:
+Deploy a [Managed Login Items MDM payload](https://support.apple.com/en-au/guide/deployment/dep07b92494/web) with the following rule:
 
 ```xml
 <key>Rules</key>
