@@ -86,7 +86,7 @@ When the user logs in, launchd will run `/usr/local/outset/outset --login` which
 
 + If the user is not in the `ignored_users` array:
     + Processes everything in `/usr/local/outset/login-once/` in the user context.
-    + Logs the names of all login-once items to `~/Library/Preferences/io.macadmins.outset.once.plist`
+    + Logs the names of all login-once items to `~/Library/Preferences/io.macadmins.Outset.plist` under the key `run_once`
     + Processes everything in `/usr/local/outset/login-every/` in the user context.
 
 Outset completes the `login` run by checking if there are any packages or scripts in the the following directories:
@@ -130,3 +130,19 @@ If you decide you don't want to use Outset any more, these commands should remov
     sudo rm -rfv /usr/local/outset
     sudo pkgutil --forget io.macadmins.Outset
 
+## Skipping a run-once script
+
+If you decide that you may need to skip a run-once script or ensure that it's not ran when migrating to Outset v4, you can do so with this logic:
+
+```sh
+/usr/bin/defaults write ~/Library/Preferences/io.macadmins.Outset.plist run_once -dict-add "/usr/local/outset/login-once/SCRIPT_PATH_WITH_ENDING_HERE" -date "1970-01-01 00:00:00 +0000"
+```
+
+If you are running this as root (such as with JAMF or Munki when installing Outset), you'll need to run it as the user in question.
+
+```sh
+#!/bin/zsh
+CURRENTUSER="$( echo 'show State:/Users/ConsoleUser' | /usr/sbin/scutil | /usr/bin/awk '/Name :/ { print $3 }' )"
+USERID="$(/usr/bin/id -u "$CURRENTUSER")"
+/bin/launchctl asuser $USERID /usr/bin/sudo -u $CURRENTUSER /usr/bin/defaults write /Users/$CURRENTUSER/Library/Preferences/io.macadmins.Outset.plist run_once -dict-add "/usr/local/outset/login-once/SCRIPT_PATH_WITH_ENDING_HERE" -date "1970-01-01 00:00:00 +0000"
+```
