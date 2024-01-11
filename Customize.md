@@ -24,7 +24,7 @@ This is intended as a starting point to creating packages _**specifically for ou
 
 `/usr/local/outset/Outset.app/Contents/Resources/outset-pkg`
 
-`outset-pkg` does not perform any signing or notarization tasks so you will need to take this into account if that is required. Most MDM's can deploy and install unsigned packages but check with your vendor.
+`outset-pkg` does not perform any signing or notarization tasks so you will need to take this into account if that is required. Most software management tools can deploy and install unsigned packages but check with your vendor.
 
 _Check the `--help` for available arguments and options if they differ from what is presented here_
 
