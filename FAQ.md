@@ -146,3 +146,9 @@ CURRENTUSER="$( echo 'show State:/Users/ConsoleUser' | /usr/sbin/scutil | /usr/b
 USERID="$(/usr/bin/id -u "$CURRENTUSER")"
 /bin/launchctl asuser $USERID /usr/bin/sudo -u $CURRENTUSER /usr/bin/defaults write /Users/$CURRENTUSER/Library/Preferences/io.macadmins.Outset.plist run_once -dict-add "/usr/local/outset/login-once/SCRIPT_PATH_WITH_ENDING_HERE" -date "1970-01-01 00:00:00 +0000"
 ```
+
+## Migrating from Outset 3
+Just follow the [deployment instructions](https://github.com/macadmins/outset/wiki/Deployment). The installer will take care updating Outset 3 to Outset 4 and backup any preferences files.
+
+## Logging
+Log files are saved to the logs directory in your outset directory.
