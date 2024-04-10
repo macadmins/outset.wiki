@@ -58,7 +58,6 @@ When the Mac boots, launchd will run `/usr/local/outset/outset --boot` which doe
 + Processes and deletes everything in `/usr/local/outset/boot-once/`
 + Loads the loginwindow.
 + Processes everything in `/usr/local/outset/boot-every/`
-+ Creates the Outset preference in `/usr/local/outset/share/` if it does not exist.
 
 ### What happens at the login window?
 The login window runs user scripts located in the following directory:
