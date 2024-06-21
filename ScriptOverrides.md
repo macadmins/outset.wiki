@@ -37,7 +37,7 @@ This will add a key to the preference file that will look similar to this:
 When Outset is invoked at subsequent logins, it will look in the run once plist relative to the context in which it is being run:
 
     ~/Library/Preferences/io.macadmins.Outset.plist
-    /var/root/Library/Preferences/io.macadmins.Outset.plist run_once-<username> (where <username> is the user name of the console user)
+    /Library/Preferences/io.macadmins.Outset.plist run_once-<username> (where <username> is the user name of the console user)
 
 If the item's timestamp is newer, then the item will be processed again. If not, it will be skipped.
 
