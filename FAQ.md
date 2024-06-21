@@ -97,7 +97,7 @@ If there are any files defined in these directories, Outset triggers an addition
 
 + If the user is not in the `ignored_users` array:
     + Processes everything in `/usr/local/outset/login-privileged-once/` in the root context.
-    + Logs the names of all login-privileged-once items to `/var/root/Library/Preferences/io.macadmins.Outset.plist` in a `run_once-<username>` array where `<username>` is the user name of the console user.
+    + Logs the names of all login-privileged-once items to `/Library/Preferences/io.macadmins.Outset.plist` in a `run_once-<username>` array where `<username>` is the user name of the console user.
     + Processes everything in `/usr/local/outset/login-privileged-every/` in the root context.
 
 ### What order do jobs run in?
