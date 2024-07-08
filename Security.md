@@ -28,7 +28,7 @@ Which will result in the following output
     
     SHA256 for file /usr/local/outset/login-every/test.sh: 6591abcec4e0bdcc75c9509cee7f6ddae0313fef00da9d19586431b88eada436
 
-Alternatly you can compute _all_ hash values with the command
+Alternately, you can compute _all_ hash values with the command
 
     % /usr/local/outset/outset --checksum all
 
