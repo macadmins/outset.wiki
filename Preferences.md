@@ -30,7 +30,7 @@ When a preference key such as `sha256sum` is present in multiple preference doma
 
 ## Managing Preferences
 
-Preferencee keys you might want to manage either locally or MDM:
+Preference keys you might want to manage either locally or MDM:
 
 [`ignored_users`](https://github.com/macadmins/outset/wiki/ExcludeUsers) - An array if usernames to add to the ignored users list
 
