@@ -10,7 +10,7 @@ To view the system log use the Console app or run the following command in termi
 
  > _When using Console.app, don't forget to turn on "Include Info Messages" and "Include Debug Messages" from the Action menu_
 
- In addition, logs are writted to `/usr/local/outset/logs/outset.log` if using a flat log file is preferred.
+ In addition, logs are written to `/usr/local/outset/logs/outset.log` if using a flat log file is preferred.
 
 To enable debug logging to be recorded in the log file run the following:
 
