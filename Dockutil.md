@@ -1,6 +1,6 @@
 ## Dockutil
 
-One of the more popular uses of Outset is to bundle `login-once` scripts in conjunction with [Dockutil](https://github.com/kcrawford/dockutil), a command line utility for managing the OS X dock at the user level. 
+One of the more popular uses of Outset is to bundle `login-once` scripts in conjunction with [Dockutil](https://github.com/kcrawford/dockutil), a command line utility for managing the macOS dock at the user level. 
 
 Because Outset runs `login-once` scripts in the context of the current user, and not root, some of the advanced features of Dockutil, such as using the `--all-homes` argument, will not work. Any changes you make with Outset's `login-once` will only affect the currently logged in user.
 
@@ -24,3 +24,4 @@ A basic use case for Dockutil would be to remove all the items from the default 
     ${dockutil} --add '/Applications' --view list --no-restart
     ${dockutil} --add '~/Downloads' --view fan
 
+A more advanced example is available in the [setDock-defaultDockOutset.sh script](https://github.com/jazzace/setDock/blob/main/setDock-defaultDockOutset.sh) (from a set of scripts authored by [Mischa van der Bent](https://github.com/mvdbent/setDock) and extended and adapted for Outset by [Anthony Reimer](https://github.com/jazzace/setDock)). 
