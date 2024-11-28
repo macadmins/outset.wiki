@@ -36,12 +36,16 @@ OVERVIEW: outset-pkg is a utility that packages files for use in outset workflow
 USAGE: outset-pkg --all [<options>] | --file <filename> [<options>]
 
 OPTIONS:
-    -a, --all                 Package all scripts into one package
+    -a, --all                 Package all scripts from outset processing directories into one package
     -f, --file <filename>     Package the selected file
-    -t, --target <directory>  File target directory (default 'login-once')
+    -x, --make-executable     Ensure the selected file executable bit is set (only applies to script files)
+    -t, --target <directory>  Target processing directory (default 'login-once')
+    -s, --postinstall-script [<filename>]
+                              Include a postinstall script. If no argument is given, a standard postinstall
+                              script to trigger on-demand will be included.
     -v, --version, <number>   Set package version to the selected number (default is '1.0')
     -p, --build-path, <path>  Path to use as the build location (default /var/tmp/outset)
-    -h, --help                 Print this message
+    -h, --help                Print this message
 ```
 
 ### Build Source Arguments:
