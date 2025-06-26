@@ -56,11 +56,55 @@ If a payload for a givin type is present as a payload, scripts located on device
 
 To create an override for a payload delivered script run `/usr/local/outset/outset --add-override payload="Script Name"`
 
+Because payloads are delivered by MDM and are immutable, script hashing is not performed and [`hash verification`](https://github.com/macadmins/outset/wiki/Security#file-verification-optional) is not required.
+
 e.g.
 
 ```bash
 /usr/local/outset/outset --add-override payload="Set the users desktop picture"
 ```
+
+## Generating payloads with `outset-payload`
+
+Outset 4.2.0 includes a helper script `/usr/local/outset/Outset.app/Contents/Resources/outset-payload.sh` that can be used to generate payload plists ready for uploading to your MDM.
+
+outset-payload can operate on individual files or a prepared folder structure
+
+### Generate from one or more files
+
+Run outset-payload on one or more files using the following syntax:
+
+```bash
+outset-payload --file /path/to/file1.sh [--file /path/to/file2.sh] --target <type>
+```
+
+ - `--file` can be specified multiple times.
+ - `<type>` specifies one of the outset processing types. Default is `login-once`  
+
+### Generate from a directory
+
+To create an empty directory structure run:
+
+```bash
+outset-payload --create-payload-dirs <dirname>
+```
+
+where `<dirname>` is the path to a root directory structure. If this path doesn't existing it will be created. This will populate the named directory with the standard outset processing folders.
+
+With a folder structure populated with your desired script payloads run:
+
+```bash
+outset-payload --directory <dirname>
+```
+
+### Additional Options
+
+The following additional options are recommended:
+
+ - `--identifier <name>`: Sets a unique payload identifier (required if deploying more than one payload in seperate plists)
+  - `--output <filename>`: Outputs the results to the named file. Default is `outset-payload.plist` in the current directory.
+
+Run with `--help` to see all available options.
 
 ## Example plist
 
