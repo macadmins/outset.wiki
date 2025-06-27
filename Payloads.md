@@ -16,7 +16,9 @@ construct a payload in the following format:
                 <key>ACTION_TYPE</key>
                 <dict>
                         <key>SCRIPT_NAME</key>
-                        <string>BASE64_ENCODED_DATA</string>
+                        <data>
+                        BASE64_ENCODED_DATA
+                        </data>
                 </dict>
         </dict>
 </dict>
@@ -56,17 +58,19 @@ If a payload for a givin type is present as a payload, scripts located on device
 
 To create an override for a payload delivered script run `/usr/local/outset/outset --add-override payload="Script Name"`
 
-Because payloads are delivered by MDM and are immutable, script hashing is not performed and [`hash verification`](https://github.com/macadmins/outset/wiki/Security#file-verification-optional) is not required.
-
 e.g.
 
 ```bash
 /usr/local/outset/outset --add-override payload="Set the users desktop picture"
 ```
 
+Because payloads are delivered by MDM and are immutable, script hashing is not performed and [`hash verification`](https://github.com/macadmins/outset/wiki/Security#file-verification-optional) is not required.
+
+
+
 ## Generating payloads with `outset-payload`
 
-Outset 4.2.0 includes a helper script `/usr/local/outset/Outset.app/Contents/Resources/outset-payload.sh` that can be used to generate payload plists ready for uploading to your MDM.
+Outset 4.2.0 includes a helper script `/usr/local/outset/Outset.app/Contents/Resources/outset-payload` that can be used to generate payload plists ready for uploading to your MDM.
 
 outset-payload can operate on individual files or a prepared folder structure
 
@@ -118,22 +122,30 @@ Run with `--help` to see all available options.
 		<key>boot-every</key>
 		<dict>
 			<key>Boot every Script</key>
-			<string>ZWNobyAnSGVsbG8sIFdvcmxkISc=</string>
+			<data>
+                        ZWNobyAnSGVsbG8sIFdvcmxkISc=
+                        </data>
 		</dict>
 		<key>boot-once</key>
 		<dict>
 			<key>Boot once Script</key>
-			<string>ZWNobyAnSGVsbG8sIFdvcmxkISc=</string>
+			<data>
+                        ZWNobyAnSGVsbG8sIFdvcmxkISc=
+                        </data>
 		</dict>
 		<key>login-every</key>
 		<dict>
 			<key>Login every Script</key>
-			<string>ZWNobyAnSGVsbG8gZnJvbSBsb2dpbiBldmVyeSAxIFNjcmlwdCcK</string>
+			<data>
+                        ZWNobyAnSGVsbG8gZnJvbSBsb2dpbiBldmVyeSAxIFNjcmlwdCcK
+                        </data>
 		</dict>
 		<key>login-once</key>
 		<dict>
 			<key>Login once Script</key>
-			<string>ZWNobyAnSGVsbG8gZnJvbSBsb2dpbiBvbmNlIDEgU2NyaXB0Jwo=</string>
+			<data>
+                        ZWNobyAnSGVsbG8gZnJvbSBsb2dpbiBldmVyeSAxIFNjcmlwdCcK
+                        </data>
 		</dict>
 	</dict>
 	<key>script_payloads_special</key>
@@ -141,7 +153,9 @@ Run with `--help` to see all available options.
 		<key>login-every</key>
 		<dict>
 			<key>Special login every Script</key>
-			<string>ZWNobyAnSGVsbG8gZnJvbSBsb2dpbiBldmVyeSAyIFNjcmlwdCcK</string>
+			<data>
+                        ZWNobyAnSGVsbG8gZnJvbSBsb2dpbiBldmVyeSAxIFNjcmlwdCcK
+                        </data>
 		</dict>
 	</dict>
 </dict>
