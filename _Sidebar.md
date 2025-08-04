@@ -5,11 +5,12 @@
 * [Security](Security)
 * [Deploying Outset](Deployment)
 * [Adding Your Custom Items](Customize)
+* [Deploying scripts as a config profile](Payloads)
 * [Running On Demand Scripts](OnDemand)
 * [Excluding Users](ExcludeUsers)
 * [Login-Once Overrides](ScriptOverrides)
 * [Changing the Network Timeout](NetworkTimeout)
-* [Removing Outset](FAQ#removing-outset)
+* [Removing Outset](Uninstall)
 
 ### Community Provided Workflows
 * [Dockutil Login Scripts](Dockutil)

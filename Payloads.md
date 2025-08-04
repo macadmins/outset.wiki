@@ -11,7 +11,7 @@ construct a payload in the following format:
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-        <key>script_payloads[IDENTIFIER]</key>
+        <key>script_payloads</key>
         <dict>
                 <key>ACTION_TYPE</key>
                 <dict>
@@ -37,17 +37,83 @@ construct a payload in the following format:
  
 This is your base64 encoded script
 
-#### `IDENTIFIER` (optional)
+## Deploying multiple payloads
 
-The parent key by default is `<key>script_payloads</key>`. Outset will look for this key and process the contents. This key must be unique if deploying multiple profiles so to support this you can add an optional identifier. For example:
+When deploying profiles on macOS you need to be aware that the behaviour of deploying more than one profile to the same preference domain that contain identical parent keys is undefined. In practice macOS will likely load one of them but not both.
+
+Example:
+
+The following configuration _**will not work**_. One of Payload 1 or Payload 2 will not be available if both are deployed to the same device as they have the same `<key>script_payloads</key>` parent key present.
+
+Payload 1
 
 ```xml
-<key>script_payloads-VIP_Users</key>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
 <dict>
-  ...
+        <key>script_payloads</key>
+        <dict>
+                <key>login-every</key>
+                <dict>
+                        <key>Login Script for Everyone</key>
+                        <data>
+                        BASE64_ENCODED_DATA
+                        </data>
+                </dict>
+        </dict>
 </dict>
+</plist>
 ```
-You can deploy multiple profiles to a single device and Outset will combine them together for processing. 
+
+Payload 2
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+        <key>script_payloads</key>
+        <dict>
+                <key>login-every</key>
+                <dict>
+                        <key>Login Script for VIP's</key>
+                        <data>
+                        BASE64_ENCODED_DATA
+                        </data>
+                </dict>
+        </dict>
+</dict>
+</plist>
+```
+
+
+#### script_payloads Identifier
+
+To acheive the requirement of unique parent keys, Outset supports the addition of an identifier to the parent key, which is in the form of any valid text appended to the end of the `script_payloads` keyword.
+
+Example:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+        <key>script_payloads_VIP</key>
+        <dict>
+                <key>login-every</key>
+                <dict>
+                        <key>Login Script for VIP's</key>
+                        <data>
+                        BASE64_ENCODED_DATA
+                        </data>
+                </dict>
+        </dict>
+</dict>
+</plist>
+```
+
+The addition of `_VIP` makes `<key>script_payloads_VIP</key>` unique and you can now deploy this in addition to any other script payloads.
 
 
 ## Behaviour
@@ -56,9 +122,26 @@ By default, Outset will _only_ process managed payload scripts if present (i.e. 
 
 If a payload for a givin type is present as a payload, scripts located on device in the `/usr/local/outset/` processing folders will be ignored. For instance a `login-every` payload will cause outset to ignore all scripts in `/usr/local/outset/login-every`
 
-To create an override for a payload delivered script run `/usr/local/outset/outset --add-override payload="Script Name"`
+To create an override for a payload delivered script run `/usr/local/outset/outset --add-override payload="Script Name"` where `Script Name` is the key name present in the payload.
 
-e.g.
+Example:
+
+For the given payload
+
+```xml
+<key>script_payloads</key>
+    <dict>
+        <key>login-once</key>
+        <dict>
+            <key>Set the users desktop picture</key>
+            <data>
+            BASE64_ENCODED_DATA
+            </data>
+    </dict>
+</dict>
+```
+
+use the following override
 
 ```bash
 /usr/local/outset/outset --add-override payload="Set the users desktop picture"
@@ -123,29 +206,29 @@ Run with `--help` to see all available options.
 		<dict>
 			<key>Boot every Script</key>
 			<data>
-                        ZWNobyAnSGVsbG8sIFdvcmxkISc=
-                        </data>
+				SGVsbG8gZnJvbSBib290IGV2ZXJ5IFNjcmlwdAo=
+            </data>
 		</dict>
 		<key>boot-once</key>
 		<dict>
 			<key>Boot once Script</key>
 			<data>
-                        ZWNobyAnSGVsbG8sIFdvcmxkISc=
-                        </data>
+                ZWNobyAnSGVsbG8sIFdvcmxkISc=
+            </data>
 		</dict>
 		<key>login-every</key>
 		<dict>
 			<key>Login every Script</key>
 			<data>
-                        ZWNobyAnSGVsbG8gZnJvbSBsb2dpbiBldmVyeSAxIFNjcmlwdCcK
-                        </data>
+				b3BlbiAiaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1kUXc0dzlXZ1hjUSIK
+            </data>
 		</dict>
 		<key>login-once</key>
 		<dict>
 			<key>Login once Script</key>
 			<data>
-                        ZWNobyAnSGVsbG8gZnJvbSBsb2dpbiBldmVyeSAxIFNjcmlwdCcK
-                        </data>
+                SGVsbG8gZnJvbSBsb2dpbiBvbmNlIFNjcmlwdAo=
+            </data>
 		</dict>
 	</dict>
 	<key>script_payloads_special</key>
@@ -154,8 +237,8 @@ Run with `--help` to see all available options.
 		<dict>
 			<key>Special login every Script</key>
 			<data>
-                        ZWNobyAnSGVsbG8gZnJvbSBsb2dpbiBldmVyeSAxIFNjcmlwdCcK
-                        </data>
+                SGVsbG8gZnJvbSBTcGVjaWFsIGxvZ2luIGV2ZXJ5IFNjcmlwdAo=
+            </data>
 		</dict>
 	</dict>
 </dict>

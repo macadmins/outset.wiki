@@ -113,21 +113,6 @@ When on-demand is initiated, launchd will run `/usr/local/outset/outset --on-dem
 + Processes everything in `/usr/local/outset/on-demand/`
 + Deletes everything in `/usr/local/outset/on-demand/`
 
-## Removing Outset
-
-If you decide you don't want to use Outset any more, these commands should remove all traces of the tool:
-
-    sudo launchctl bootout system /Library/LaunchDaemons/io.macadmins.outset.*
-    sudo rm -fv "/Library/LaunchDaemons/io.macadmins.outset.*"
-    
-    userID=$(id -u $(whoami))
-    launchctl bootout gui/$userID /Library/LaunchAgents/io.macadmins.outset.login.plist
-    launchctl bootout gui/$userID /Library/LaunchAgents/io.macadmins.outset.on-demand.plist
-    launchctl bootout gui/$userID /Library/LaunchAgents/io.macadmins.outset.login-window.plist
-    sudo rm -fv /Library/LaunchAgents/io.macadmins.outset.*
-    
-    sudo rm -rfv /usr/local/outset
-    sudo pkgutil --forget io.macadmins.Outset
 
 ## Skipping a run-once script
 
