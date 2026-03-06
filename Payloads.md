@@ -2,7 +2,7 @@ Outset 4.2.0 contains a feature for deploying scripts as MDM payloads. overrides
 
 ### Setup
 
-encode your script as a base64 string: `base64 -i /path/to/script.sh -w80`
+encode your script as a base64 string: `base64 -i /path/to/script.sh`
 
 construct a payload in the following format:
 
@@ -120,7 +120,7 @@ The addition of `_VIP` makes `<key>script_payloads_VIP</key>` unique and you can
 
 By default, Outset will _only_ process managed payload scripts if present (i.e. delivered via MDM). For testing with local profiles in `/Library/Preferences/`, run outset with the `--debug` flag
 
-If a payload for a givin type is present as a payload, scripts located on device in the `/usr/local/outset/` processing folders will be ignored. For instance a `login-every` payload will cause outset to ignore all scripts in `/usr/local/outset/login-every`
+If a payload for a given type is present as a payload, scripts located on device in the `/usr/local/outset/` processing folders will be ignored. For instance a `login-every` payload will cause outset to ignore all scripts in `/usr/local/outset/login-every`
 
 To create an override for a payload delivered script run `/usr/local/outset/outset --add-override payload="Script Name"` where `Script Name` is the key name present in the payload.
 

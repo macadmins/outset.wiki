@@ -14,12 +14,12 @@ When Outset runs and `manifest_signing_key` is present, it verifies this comment
 
 ### Why asymmetric signing instead of SHA256
 
-The SHA256 checksum approach stores hashes in MDM and computes them from on-device files. An attacker who can modify a script can update the MDM payload (if they have MDM write access) or remove the hash entry.
+The SHA256 checksum approach requires maintenance of an MDM profile whenever a script is modified. This can present friction in using the feature effectively.
 
 With Ed25519:
 - The private key is never on the device — it cannot be stolen or misused from a compromised machine.
-- The public key on device can only verify, never forge. An attacker who modifies a script cannot produce a valid signature without the private key.
-- Each script is self-contained: the signature travels with the file in version control.
+- The public key on device can only verify, never forge. An attempt to modifies a script cannot produce a valid signature without the private key.
+- Each script is self-contained: the signature travels with the file and can be tracked in version control.
 
 ## Setup
 

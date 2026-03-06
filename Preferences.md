@@ -57,7 +57,14 @@ Preference keys you might want to manage either locally or MDM:
 <true/>
 ```
 
-[`sha256sum`](https://github.com/macadmins/outset/wiki/Security#file-verification-optional) - Manage file verification checksums
+[`manifest_signing_key`](https://github.com/macadmins/outset/wiki/ScriptSigning) - Base64-encoded Ed25519 public key used to verify embedded script signatures. When present, every script must carry a valid `# ed25519:` signature comment or it will be refused. **Must be MDM-managed** — a locally written value is ignored with an error log to prevent tampering. See [Script Signing](ScriptSigning) for full setup instructions.
+
+```xml
+<key>manifest_signing_key</key>
+<string>BASE64_PUBLIC_KEY</string>
+```
+
+[`sha256sum`](https://github.com/macadmins/outset/wiki/Security#file-verification-via-sha256-checksum-deprecated) _(deprecated in 4.3.0 — use `manifest_signing_key` instead)_ - Manage file verification checksums
 
 ```xml
 <key>sha256sum</key>
@@ -73,4 +80,11 @@ Preference keys you might want to manage either locally or MDM:
 ```xml
 <key>verbose_logging</key>
 <true/>
+```
+
+[`background_script_timeout`](https://github.com/macadmins/outset/wiki/BackgroundScripts#timeout) - Set a timeout (in seconds) for background scripts. When set, each background script is terminated if it exceeds this duration. No default — omit this key to allow background scripts to run until they exit naturally.
+
+```xml
+<key>background_script_timeout</key>
+<integer>300</integer>
 ```

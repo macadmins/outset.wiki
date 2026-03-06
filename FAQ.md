@@ -103,6 +103,8 @@ If there are any files defined in these directories, Outset triggers an addition
 ### What order do jobs run in?
 When processing items Outset handles each type (all pkgs then scripts) alphanumerically, meaning a file starting with `000` will be evaluated before one that starts with `0a`, after which would be files like `AAA` that start with capitalized characters, then lowercase files `aaa`.
 
+Scripts whose filename begins with an underscore (`_`) are treated as **background scripts** and run concurrently while the remaining foreground scripts execute sequentially. Outset waits for all background scripts to finish before it exits. See [Background Scripts](BackgroundScripts) for details.
+
 ### What happens during on-demand jobs?
 The `on-demand` LaunchAgent and `cleanup` LaunchDaemon, respectively, process and remove scripts from the following directory immediately, in the user context, for any currently logged in user (for those using Fast User Switching, it will only run in the current GUI session, and will not run in any background sessions):
 
