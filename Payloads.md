@@ -191,6 +191,8 @@ The following additional options are recommended:
  - `--identifier <name>`: Sets a unique payload identifier (required if deploying more than one payload in seperate plists)
   - `--output <filename>`: Outputs the results to the named file. Default is `outset-payload.plist` in the current directory.
 
+_note: The payload should be named "**io.macadmins.Outset.plist**"!_
+
 Run with `--help` to see all available options.
 
 ## Example plist
