@@ -18,7 +18,7 @@ The SHA256 checksum approach requires maintenance of an MDM profile whenever a s
 
 With Ed25519:
 - The private key is never on the device — it cannot be stolen or misused from a compromised machine.
-- The public key on device can only verify, never forge. An attempt to modifies a script cannot produce a valid signature without the private key.
+- The public key on device can only verify, never forge. An attempt to modify a script cannot produce a valid signature without the private key.
 - Each script is self-contained: the signature travels with the file and can be tracked in version control.
 
 ## Setup
