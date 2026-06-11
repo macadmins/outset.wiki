@@ -59,3 +59,5 @@ Waiting for the network is disabled by default, so no action is needed on a fres
     sudo /usr/bin/defaults delete io.macadmins.Outset wait_for_network
 
 > Writing `wait_for_network -bool false` is **not** sufficient in the root (boot) context — the presence of the key is treated as enabling the wait regardless of its value. The key must be absent for the wait to be disabled.
+>
+> **Known issue (Outset 4.3.0 and earlier):** every `--boot` run writes its preferences back to `/Library/Preferences/io.macadmins.Outset.plist`, *re-creating* the `wait_for_network` key — so deleting it only lasts until the next boot. In practice this means the network wait (including the temporary loginwindow unload, which cancels macOS automatic login) is active on every boot after Outset is installed. Macs relying on auto-login are affected until this is fixed.
