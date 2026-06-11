@@ -27,7 +27,17 @@ construct a payload in the following format:
 
 #### `ACTION_TYPE`
  
- can be one of the standard outset folder names, e.g. `login-every`, `login-once` etc. You can include multiple action types with additional `<key><string>` pairs per action.
+ can be one of the following processing types:
+
+ - `boot-once`
+ - `boot-every`
+ - `login-window`
+ - `login-once`
+ - `login-every`
+ - `login-privileged-once`
+ - `login-privileged-every`
+
+You can include multiple action types with additional key/dict pairs per action. Note that `on-demand` and `on-demand-privileged` are **not** supported as payload action types — on-demand scripts must be placed on disk in their processing directories.
 
 #### `SCRIPT_NAME`
  
@@ -147,7 +157,7 @@ use the following override
 /usr/local/outset/outset --add-override payload="Set the users desktop picture"
 ```
 
-Because payloads are delivered by MDM and are immutable, script hashing is not performed and [`hash verification`](https://github.com/macadmins/outset/wiki/Security#file-verification-optional) is not required.
+Because payloads are delivered by MDM and are immutable, [SHA256 hash verification](https://github.com/macadmins/outset/wiki/Security#file-verification-via-sha256-checksum-deprecated) is not required for payload scripts and should not be combined with them — checksum entries are keyed by file path and cannot match payload-delivered scripts. If script integrity verification is required, use [script signing](ScriptSigning), which embeds the signature in the script content and is verified for payload scripts as well as on-disk scripts.
 
 
 

@@ -15,6 +15,24 @@ Available options can be seen by invoking the built in help:
     
 	/usr/local/outset/outset --help
 
+### Processing directories at a glance
+
+Items are processed from subdirectories of `/usr/local/outset/`. The directory determines when an item runs, in which context, and how often:
+
+| Directory | Runs | Context | Frequency |
+|---|---|---|---|
+| `boot-once/` | at boot | root | once (item is deleted after processing) |
+| `boot-every/` | at boot | root | every boot |
+| `login-window/` | at the login window | root | every time the login window appears |
+| `login-once/` | at user login | user | once per user |
+| `login-every/` | at user login | user | every login |
+| `login-privileged-once/` | at user login | root | once per user |
+| `login-privileged-every/` | at user login | root | every login |
+| `on-demand/` | [when triggered](OnDemand) | user | once (directory is emptied after processing) |
+| `on-demand-privileged/` | [when triggered](OnDemand#privileged-on-demand-scripts) | root | once (directory is emptied after processing) |
+
+See [How Outset Works](FAQ) for full details of each run mode. Scripts can also be delivered [as MDM payloads](Payloads) instead of files on disk, run [in the background](BackgroundScripts) by prefixing the filename with `_`, and verified before execution with [script signing](ScriptSigning).
+
 
 ## macOS 13+
 

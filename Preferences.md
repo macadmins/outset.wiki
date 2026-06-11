@@ -82,7 +82,7 @@ Preference keys you might want to manage either locally or MDM:
 <true/>
 ```
 
-[`background_script_timeout`](https://github.com/macadmins/outset/wiki/BackgroundScripts#timeout) - Set a timeout (in seconds) for background scripts. When set, each background script is terminated if it exceeds this duration. No default — omit this key to allow background scripts to run until they exit naturally.
+[`background_script_timeout`](https://github.com/macadmins/outset/wiki/BackgroundScripts#timeout) - Set a timeout (in seconds) for background scripts. Each background script is terminated if it exceeds this duration. The default is `30` seconds. Set the value to `0` to disable the timeout and allow background scripts to run until they exit naturally.
 
 ```xml
 <key>background_script_timeout</key>

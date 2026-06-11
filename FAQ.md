@@ -1,10 +1,11 @@
 ## How does Outset work?
 
-Outset is controlled by six [launchd plists](https://github.com/macadmins/outset/tree/main/Package/Library):
+Outset is controlled by seven [launchd plists](https://github.com/macadmins/outset/tree/main/Package/Library):
 
     /Library/LaunchDaemons/io.macadmins.outset.boot.plist
     /Library/LaunchDaemons/io.macadmins.outset.cleanup.plist
     /Library/LaunchDaemons/io.macadmins.outset.login-privileged.plist
+    /Library/LaunchDaemons/io.macadmins.outset.on-demand-privileged.plist
     /Library/LaunchAgents/io.macadmins.outset.login.plist
     /Library/LaunchAgents/io.macadmins.outset.login-window.plist
     /Library/LaunchAgents/io.macadmins.outset.on-demand.plist
@@ -16,7 +17,7 @@ Optionally on macOS 13+ all except `login-window` can be managed using the SMApp
 Under **macOS 13**, the following commands are used to interact with Outset's agents:
 
  - `--enable-services`: will check for and load services. If no config profile to manage login items for `io.macadmins.Outset` is present this will cause a user notification of a new background process to be approved
- - `--disable services`: unloads the services. This does not remove the entry from login items which is by design according to Apple
+ - `--disable-services`: unloads the services. This does not remove the entry from login items which is by design according to Apple
  - `--service-status`: shows the current service status (`Enabled`, `Not Registered`, `Requires Approval` or `Not Found`)
 
 ## Process
@@ -52,12 +53,12 @@ The `boot` LaunchDaemon processes packages and scripts during the boot sequence,
 When the Mac boots, launchd will run `/usr/local/outset/outset --boot` which does the following:
 
 + Verifies that all working directories exist, and creates them if not.
-+ If the `network_wait` setting is set to True (which is the default setting):
++ If the [`wait_for_network`](NetworkTimeout) setting is set to true (it is **false** by default):
     + disables the loginwindow process
-    + waits until the Mac has a valid IP address
+    + waits until the Mac has network connectivity, up to `network_timeout` seconds (default 180)
 + Processes and deletes everything in `/usr/local/outset/boot-once/`
-+ Loads the loginwindow.
 + Processes everything in `/usr/local/outset/boot-every/`
++ Re-enables the loginwindow process if it was disabled.
 
 ### What happens at the login window?
 The login window runs user scripts located in the following directory:
@@ -115,6 +116,14 @@ When on-demand is initiated, launchd will run `/usr/local/outset/outset --on-dem
 + Processes everything in `/usr/local/outset/on-demand/`
 + Deletes everything in `/usr/local/outset/on-demand/`
 
+### What happens during privileged on-demand jobs?
+
+The `on-demand-privileged` LaunchDaemon processes scripts from the following directory in the **root** context:
+
+    /usr/local/outset/on-demand-privileged/
+
+The daemon is triggered by touching the watch file `/private/tmp/.io.macadmins.outset.ondemand-privileged.launchd`, which causes launchd to run `/usr/local/outset/outset --on-demand-privileged`. A user must be logged in for the run to proceed. After processing, the contents of `/usr/local/outset/on-demand-privileged/` and the trigger file are deleted. See [Running On Demand Scripts](OnDemand) for details.
+
 
 ## Skipping a run-once script
 
@@ -137,4 +146,4 @@ USERID="$(/usr/bin/id -u "$CURRENTUSER")"
 Just follow the [deployment instructions](https://github.com/macadmins/outset/wiki/Deployment). The installer will take care updating Outset 3 to Outset 4 and backup any preferences files.
 
 ## Logging
-Log files are saved to the logs directory in your outset directory.
+When running in the root context, log files are saved to `/usr/local/outset/logs/`; in the user context, to `~/Library/Logs/`. See [Logging](Logging) for details.

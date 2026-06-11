@@ -73,6 +73,7 @@ Builds the package with the specified deployment target directory. Valid argumen
  - login-privileged-once
  - login-window
  - on-demand
+ - on-demand-privileged
 
 `./outset-pkg --file /path/to/some/script.sh --target login-privileged-every`
 

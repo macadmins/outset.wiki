@@ -53,16 +53,16 @@ See [Logging](Logging) for details on how to view Outset's log output.
 
 ### Timeout
 
-By default, Outset waits indefinitely for background scripts to finish. If a background script hangs, Outset will not exit until it is terminated externally.
-
-To set a global timeout (in seconds) for background scripts, set the `background_script_timeout` preference key:
+By default, each background script is given **30 seconds** to complete before it is terminated. To change the timeout, set the `background_script_timeout` preference key (in seconds):
 
 ```xml
 <key>background_script_timeout</key>
 <integer>300</integer>
 ```
 
-When a timeout is configured:
+To disable the timeout entirely, set the value to `0`. Outset will then wait indefinitely for background scripts to finish — if a background script hangs, Outset will not exit until the script is terminated externally.
+
+When a timeout is in effect:
 
 - Each background script is given that many seconds to complete.
 - If a script exceeds the timeout it is terminated and an error is logged.
@@ -78,4 +78,4 @@ Background script execution is supported in all script directories:
 - `login-once` / `login-every`
 - `login-privileged-once` / `login-privileged-every`
 - `login-window`
-- `on-demand`
+- `on-demand` / `on-demand-privileged`

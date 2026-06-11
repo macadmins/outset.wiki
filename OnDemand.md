@@ -37,3 +37,19 @@ One can also trigger On-Demand runs via a touch to a specific file or by using a
 
 `/usr/local/outset/outset --on-demand`
 
+## Privileged On-Demand Scripts
+
+Outset also supports running on-demand scripts in the **root** context. Place scripts in:
+
+    /usr/local/outset/on-demand-privileged/
+
+and trigger the run by touching the privileged watch file:
+
+    /usr/bin/touch /private/tmp/.io.macadmins.outset.ondemand-privileged.launchd
+
+This causes the `io.macadmins.Outset.on-demand-privileged` LaunchDaemon to run `outset --on-demand-privileged` as root. A user must be logged in for the run to proceed — privileged on-demand scripts will not run at the login window.
+
+After the run completes, the contents of `/usr/local/outset/on-demand-privileged/` and the trigger file are deleted, so these scripts will not be invoked again.
+
+> **Note:** Scripts in this directory run with root privileges. Ensure the directory and its contents follow the [permissions and ownership requirements](Security) — scripts must be owned by root with mode 755.
+

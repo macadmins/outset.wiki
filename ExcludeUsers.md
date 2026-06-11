@@ -15,7 +15,7 @@ The format is an array of usernames in the `ignored_users` dict:
 
 ```
 
-Note: This only affects `login-once` or `login-every` scripts. `on-demand` scripts can will still run in the current user context, even for excluded users.
+Note: This affects scripts run in the login context: `login-once`, `login-every`, `login-privileged-once` and `login-privileged-every`. It does not affect `boot-*`, `login-window` or `on-demand` scripts — `on-demand` scripts will still run in the current user context, even for excluded users.
 
 ### Adding Users to Exclude
 
