@@ -102,6 +102,10 @@ If there are any files defined in these directories, Outset triggers an addition
 + If the user is not in the `ignored_users` array:
     + Processes everything in `/usr/local/outset/login-privileged-once/` in the root context.
     + Logs the names of all login-privileged-once items to `/Library/Preferences/io.macadmins.Outset.plist` in a `run_once-<username>` array where `<username>` is the user name of the console user.
+
+> **Known issue (Outset 4.3.0)**
+>
+> In 4.3.0 releases, privileged login items are recorded under the machine-wide `run_once` key instead of `run_once-<username>`. The result is that `login-privileged-once` items run for the first user to log in and are skipped for everyone afterwards. If you see a single `run_once` key with no user name in `/Library/Preferences/io.macadmins.Outset.plist`, this is what you are looking at. Outset 4.2.0 is unaffected. Note that clearing that key as a workaround is not advised, as boot items delivered by configuration profile share it.
     + Processes everything in `/usr/local/outset/login-privileged-every/` in the root context.
 
 ### What order do jobs run in?
