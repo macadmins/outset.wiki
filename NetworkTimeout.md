@@ -6,10 +6,6 @@ Waiting for the network is **disabled by default**. When the [`wait_for_network`
 
 While waiting for the network, Outset also disables the loginwindow process and re-enables it once boot processing completes. This is to discourage users from logging in and potentially interrupting any boot jobs that are designated to be processed.
 
-Now, this is great for small `boot-once` items, like running a series of `defaults` commands. However, if you are installing a large software package (i.e. Adobe CCP installers), or running a script that will take a long time to finish, the default user experience may not be what you want, and your users may complain that their Macs are "taking a long time to boot" or they may get impatient and shut down the Mac. (The MacAdmin community would recommend other ways to provide feedback to end users e.g. during DEP bootstrap with a tool like [DEPNotify](https://gitlab.com/Mactroll/DEPNotify) or letting Munki show progress during installs.)
-
-Additionally, you may be working in a restrictive or specialized (lab) environment where the Macs are not supposed to detect an active network connection through the boot process.
-
 ### Enabling Wait for Network
 
 To make Outset wait for the network during boot runs, set the `wait_for_network` key in `/Library/Preferences/io.macadmins.Outset.plist` (or deliver it in a managed configuration profile):

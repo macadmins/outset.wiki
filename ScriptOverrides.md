@@ -12,12 +12,11 @@ Note: If you do not provide a full path, Outset will automatically create the fu
 
 You can string as many items as you want:
 
-    /usr/local/outset/outset --add-override foo.sh --add-override /usr/local/outset/login-once/bar.mobileconfig --add-override /usr/local/outset/login-privileged-once/baz.pkg
+    /usr/local/outset/outset --add-override foo.sh --add-override /usr/local/outset/login-privileged-once/baz.pkg
 
 Or, you can add them individually:
 
     /usr/local/outset/outset --add-override foo.sh
-    /usr/local/outset/outset --add-override /usr/local/outset/login-once/bar.mobileconfig
     /usr/local/outset/outset --add-override /usr/local/outset/login-privileged-once/baz.pkg
 
 This will add a key to the preference file that will look similar to this:
@@ -25,8 +24,6 @@ This will add a key to the preference file that will look similar to this:
 ```xml
     <key>override_login_once</key>
     <dict>
-        <key>/usr/local/outset/login-once/bar.mobileconfig</key>
-        <date>2016-12-30T22:14:31Z</date>
         <key>/usr/local/outset/login-once/foo.sh</key>
         <date>2016-12-30T22:14:31Z</date>
         <key>/usr/local/outset/login-privileged-once/baz.pkg</key>

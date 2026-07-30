@@ -67,6 +67,9 @@ The login window runs user scripts located in the following directory:
 
 Login window scripts are run as root.
 
+> **NOTE**
+> The filevault unlock screen is not the same as the login window. Outset does not run any scripts at the filevault unlock screen, only at the login window after the filevault unlock screen, if it is shown. This means that on a typical machine with filevault enabled, `login-window` may be skipped entirely unless the login workflow is fv unlock -> macos login -> desktop. login window scripts will run if a user logs out or uses fast user switching to switch to the login window.
+
 When the system is at the login window either after boot or if the user logs out, launchd will run `/usr/local/outset/outset --login-window`
 
 > **NOTE**
@@ -127,7 +130,7 @@ The daemon is triggered by touching the watch file `/private/tmp/.io.macadmins.o
 
 ## Skipping a run-once script
 
-If you decide that you may need to skip a run-once script or ensure that it's not ran when migrating to Outset v4, you can do so with this logic:
+If you decide that you may need to skip a run-once script you can do so with this logic:
 
 ```sh
 /usr/bin/defaults write ~/Library/Preferences/io.macadmins.Outset.plist run_once -dict-add "/usr/local/outset/login-once/SCRIPT_PATH_WITH_ENDING_HERE" -date "1970-01-01 00:00:00 +0000"
